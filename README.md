@@ -20,6 +20,14 @@ For example, sketch two alternative layouts and ask the session to compare them.
 
 ![](https://raw.githubusercontent.com/hellonil/dsh-whiteboard/main/docs/assets/install.png)
 
+Install from npm with DSH’s `web` profile.
+
+```sh
+dsh plugin --profile web add @hellonil/dsh-whiteboard
+```
+
+Alternatively, install the GitHub Release package.
+
 ```sh
 dsh plugin --profile web add https://github.com/hellonil/dsh-whiteboard/releases/download/v0.1.0/dsh-whiteboard-0.1.0.tgz
 ```
@@ -31,7 +39,7 @@ Requires DeepSeek Harness `0.2.3-alpha.2`. Open **Plugins** in DSH Web, enable t
 
 ```sh
 npm pack
-dsh plugin --profile web add ./dsh-whiteboard-0.1.0.tgz
+dsh plugin --profile web add ./hellonil-dsh-whiteboard-0.1.0.tgz
 ```
 
 </details>

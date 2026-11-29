@@ -1,5 +1,5 @@
 {
-  "name": "dsh-whiteboard",
+  "name": "@hellonil/dsh-whiteboard",
   "description": "Sidebar Excalidraw canvas that saves locally or continues in a session.",
   "version": "0.1.0",
   "icon": "./icon.svg",
@@ -87,5 +87,9 @@
   "homepage": "https://github.com/hellonil/dsh-whiteboard#readme",
   "bugs": {
     "url": "https://github.com/hellonil/dsh-whiteboard/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

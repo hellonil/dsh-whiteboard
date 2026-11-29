@@ -13,7 +13,7 @@ import { createWhiteboardStorage, prefersDarkTheme } from './scene.ts'
 import { installWhiteboardStyles } from './styles.ts'
 
 /** Sidebar implementation identity. The tab body registers under this key. */
-export const WHITEBOARD_ID = 'dsh-whiteboard'
+export const WHITEBOARD_ID = '@hellonil/dsh-whiteboard'
 
 /** Tab kind opened from the guide and the new-tab menu. */
 export const WHITEBOARD_KIND = 'whiteboard'
