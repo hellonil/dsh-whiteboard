@@ -1,0 +1,9 @@
+/node_modules/
+/.workspace-node_modules/
+.DS_Store
+*.tgz
+*.tsbuildinfo
+/lib/*.map
+/lib/types/**/*.map
+/lib/types/**/*.js
+/lib/client2.dist.js
