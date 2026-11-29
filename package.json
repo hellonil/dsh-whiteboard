@@ -42,7 +42,8 @@
     "lib/types/**/*.d.ts",
     "cordis.patch.yml",
     "README.zh.md",
-    "docs/assets/*.png"
+    "docs/assets/*.png",
+    "docs/assets/*.svg"
   ],
   "scripts": {
     "bundle": "tsdown",
@@ -75,5 +76,16 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hellonil/dsh-whiteboard.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "whiteboard",
+    "excalidraw",
+    "drawing"
+  ],
+  "homepage": "https://github.com/hellonil/dsh-whiteboard#readme",
+  "bugs": {
+    "url": "https://github.com/hellonil/dsh-whiteboard/issues"
   }
 }

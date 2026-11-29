@@ -1,102 +1,53 @@
----
-description: "Sidebar Excalidraw canvas that saves on this computer or continues in a session."
-kind: "package-reference"
----
-
 # dsh-whiteboard
 
-English | [中文](README.zh.md)
+English · [简体中文](https://github.com/hellonil/dsh-whiteboard/blob/main/README.zh.md)
 
-## Summary
+Sketch in Excalidraw from the DeepSeek Harness sidebar. Save an editable scene or send a PNG with a prompt to a session.
 
-Adds one Whiteboard page to the right sidebar. The page is a single Excalidraw canvas shared by every session on this browser. Light and dark follow a control on the page. Save downloads an Excalidraw file and keeps the same document in the browser. Send to session queues that session a PNG of the canvas plus the written prompt.
+![Whiteboard workflow diagram from sketch to PNG to session](https://raw.githubusercontent.com/hellonil/dsh-whiteboard/main/docs/assets/hero.png)
+
+## Quick example
+
+![](https://raw.githubusercontent.com/hellonil/dsh-whiteboard/main/docs/assets/example.png)
+
+1. Open **Whiteboard** from the tools in the right sidebar and draw your diagram.
+2. Select **Save** to download `whiteboard.excalidraw`, or **Open** to restore a saved scene.
+3. Select **Send to session**, choose a session, and write a prompt. The plugin queues the image and prompt together.
+
+For example, sketch two alternative layouts and ask the session to compare them.
 
 ## Installation
 
-Use DeepSeek Harness `0.2.3-alpha.2`. Install the GitHub release into the `web` profile.
+![](https://raw.githubusercontent.com/hellonil/dsh-whiteboard/main/docs/assets/install.png)
 
 ```sh
 dsh plugin --profile web add https://github.com/hellonil/dsh-whiteboard/releases/download/v0.1.0/dsh-whiteboard-0.1.0.tgz
 ```
 
-To install from a local checkout, run the following from the repository root.
+Requires DeepSeek Harness `0.2.3-alpha.2`. Open **Plugins** in DSH Web, enable the bundle if needed, and refresh. Disable an older bundle that already provides this feature before enabling this one.
+
+<details>
+<summary>Install from a local checkout</summary>
 
 ```sh
 npm pack
 dsh plugin --profile web add ./dsh-whiteboard-0.1.0.tgz
 ```
 
-Open **Plugins** in the Web interface, enable the bundle if needed, and refresh the page. Disable any older bundle that registers the same feature before enabling this one.
-
-## Table of Contents
-
-- [Use this package](#use-this-package)
-- [Understand the implementation](#understand-the-implementation)
-- [Model Experience](#model-experience)
-- [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
-- [Development](#dev-note)
-
------
-
-<a id="use-this-package"></a>
-## Use this package
-
-Open **Whiteboard** from the tools in the right sidebar. Choose Light or Dark, then draw. Save downloads `whiteboard.excalidraw`. Open restores a file of that kind. Send to session asks for a session and a prompt, then queues both the image and the text.
-
-### Minimal configuration
-
-```yaml
-- id: whiteboard
-  name: 'dsh-whiteboard'
-```
-
-The plugin needs `slots`, `locale`, `sessions`, and `sidebarRightTabs`. It has no configuration fields.
-
------
-
-<a id="understand-the-implementation"></a>
-## Understand the implementation
-
-<details>
-<summary>Implementation internals — click to expand</summary>
-
-The page registers under `sidebar.right.pane.tab` for the plugin lifetime. One `localStorage` document, `dsh.whiteboard.scene`, holds the elements, files, and theme. Opening a file replaces that document. Sending calls `sessions.using` with source `whiteboardExport` and queues a user message whose parts are the PNG and the prompt.
-
-| File | Responsibility |
-| --- | --- |
-| `src/client/index.ts` | Dictionaries, styles for the panel and canvas, sidebar page, and slot registration |
-| `src/client/Board.tsx` | Toolbar, theme, save, open, and the send dialog |
-| `src/client/Canvas.tsx` | Excalidraw mount, change filter, and PNG export |
-| `src/client/scene.ts` | Document parse, browser store, and download |
-| `src/client/queue.ts` | Canonical PNG encoding and the queued prompt |
-
 </details>
 
------
+## Data and compatibility
 
-<a id="model-experience"></a>
-## Model Experience
+![](https://raw.githubusercontent.com/hellonil/dsh-whiteboard/main/docs/assets/behavior.png)
 
-Indirectly, through the session prompt: sending a drawing queues an ordinary user message that contains the PNG and the written prompt.
+Each browser keeps one scene shared across sessions. Reloading restores the scene and clears the canvas undo history. Two open Whiteboard tabs edit the same scene.
 
-#### KV Cache effect
+The session receives a PNG attachment and your prompt. Keep the `.excalidraw` file if you want to edit the source later. The host's attachment size limits apply. The plugin has no YAML settings.
 
-The queued message is appended to that session's next request. The package adds no other request content.
+## Development and license
 
-## Known Limitations and Deferred Work
+![](https://raw.githubusercontent.com/hellonil/dsh-whiteboard/main/docs/assets/develop.png)
 
-<a id="known-limitations-and-deferred-work"></a>
+Install the development dependencies. Run `DSH_SOURCE_ROOT=/absolute/path/to/deepseek-harness pnpm run bundle` with a built checkout of the matching DSH version.
 
-- One browser keeps one scene. It does not sync, and a reload drops Excalidraw undo history.
-- The session receives a PNG, not the Excalidraw document. A large image can be refused by attachment admission.
-- Two visible Whiteboard tabs edit the same scene.
-- Pasted images are not resized. The canvas still draws and exports a PNG.
-
-<a id="dev-note"></a>
-## Development
-
-Rebuild the bundled JavaScript with `DSH_SOURCE_ROOT=/absolute/path/to/deepseek-harness pnpm run bundle`. Use a built DSH source checkout matching the target version and install the development dependencies first.
-
-## License
-
-[MIT](LICENSE).
+[MIT](https://github.com/hellonil/dsh-whiteboard/blob/main/LICENSE).
