@@ -1,7 +1,7 @@
 {
   "name": "@hellonil/dsh-whiteboard",
   "description": "Sidebar Excalidraw canvas that saves locally or continues in a session.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "./icon.svg",
   "type": "module",
   "main": "lib/index.js",
@@ -42,8 +42,11 @@
     "lib/types/**/*.d.ts",
     "cordis.patch.yml",
     "README.zh.md",
-    "docs/assets/*.png",
-    "docs/assets/*.svg"
+    "docs/assets/hero.png",
+    "docs/assets/hero.svg",
+    "screenshots.json",
+    "docs/assets/screenshots/app-window.webp",
+    "docs/assets/screenshots/feature-closeup.webp"
   ],
   "scripts": {
     "bundle": "tsdown",
@@ -51,7 +54,7 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.1"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0-alpha.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.2.0-alpha.1",
@@ -71,7 +74,7 @@
     "tsdown": "0.22.2"
   },
   "engines": {
-    "dsh": "0.2.3-alpha.2"
+    "dsh": "0.2.2-rc.5 || 0.2.3-alpha.2"
   },
   "repository": {
     "type": "git",

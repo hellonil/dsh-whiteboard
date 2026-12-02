@@ -148,21 +148,21 @@ export function WhiteboardView(props: WhiteboardProps) {
   return (
     <div className="dsh-whiteboard-root">
       <div className="dsh-whiteboard-toolbar">
-        <Button size="sm" variant="outline" onClick={save}>{props.t('save')}</Button>
-        <Button size="sm" variant="outline" onClick={() => fileRef.current?.click()}>{props.t('open')}</Button>
-        <input
-          ref={fileRef}
-          className="dsh-whiteboard-file"
-          type="file"
-          accept=".excalidraw,.json,application/json"
-          aria-label={props.t('open')}
-          onChange={(event) => {
-            const file = event.currentTarget.files?.[0]
-            event.currentTarget.value = ''
-            void openFile(file)
-          }}
-        />
-        <span className="dsh-whiteboard-spacer" />
+        <div className="dsh-whiteboard-file-actions">
+          <Button size="sm" variant="outline" onClick={save}>{props.t('save')}</Button>
+          <Button size="sm" variant="outline" onClick={() => fileRef.current?.click()}>{props.t('open')}</Button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".excalidraw,.json,application/json"
+            hidden
+            onChange={(event) => {
+              const file = event.currentTarget.files?.[0]
+              event.currentTarget.value = ''
+              void openFile(file)
+            }}
+          />
+        </div>
         <div className="dsh-whiteboard-theme" role="radiogroup" aria-label={props.t('theme')}>
           <Button size="sm" variant={theme === 'light' ? 'outline' : 'ghost'} role="radio" aria-checked={theme === 'light'} onClick={() => { chooseTheme('light') }}>{props.t('theme.light')}</Button>
           <Button size="sm" variant={theme === 'dark' ? 'outline' : 'ghost'} role="radio" aria-checked={theme === 'dark'} onClick={() => { chooseTheme('dark') }}>{props.t('theme.dark')}</Button>
